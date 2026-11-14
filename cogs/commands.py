@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-import zoneinfo
 from typing import TYPE_CHECKING, Mapping, TypedDict
+import zoneinfo
 
 import discord
 from discord import app_commands, ui
@@ -40,9 +40,9 @@ class TimeZoneModal(ui.Modal, title="Time Zone Information"):
     )
 
     note = ui.TextDisplay(
-        "For daylight saving time support, enter a time zone found "
-        "[here.](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) "
-        "Otherwise, enter a UTC Offset."
+        "For a list of valid time zones, enter a time zone found "
+        "[here.](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) Otherwise, enter a UTC Offset.\n"
+        "Daylight saving time is not supported with UTC offsets."
     )
 
     time_format = ui.Label(
@@ -146,9 +146,10 @@ class TimeZoneModal(ui.Modal, title="Time Zone Information"):
 
             else:
                 return await itn.response.send_message(
-                    "The time zone you entered is invalid.\n"
-                    "Check your capitalization, spelling, or see all the valid time zones [here.](<https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List>)\n"
-                    "If you are trying to use a UTC offset, ensure you are using the format ±HH:MM. (-5 hours -> -05:00)",
+                    "Sorry, the time zone you entered was not found.\n"
+                    "Check [here](<https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List>) to confirm "
+                    "the correct spelling, and try again.\n"
+                    "To use a custom UTC offset, use the format ±HH:MM (-5 hours -> -05:00)",
                     ephemeral=True,
                 )
 
