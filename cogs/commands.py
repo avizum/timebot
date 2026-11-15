@@ -40,9 +40,8 @@ class TimeZoneModal(ui.Modal, title="Time Zone Information"):
     )
 
     note = ui.TextDisplay(
-        "For a list of valid time zones, enter a time zone found "
-        "[here.](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) Otherwise, enter a UTC Offset.\n"
-        "Daylight saving time is not supported with UTC offsets."
+        "[Here](https://bots.avizum.dev/time) is a list of valid time zones and in-depth "
+        "directions on configuring a time zone.\nNote that saving time is not supported with UTC offsets."
     )
 
     time_format = ui.Label(
@@ -147,7 +146,7 @@ class TimeZoneModal(ui.Modal, title="Time Zone Information"):
             else:
                 return await itn.response.send_message(
                     "Sorry, the time zone you entered was not found.\n"
-                    "Check [here](<https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List>) to confirm "
+                    "Check [here](<https://bots.avizum.dev/time#zones>) to confirm "
                     "the correct spelling, and try again.\n"
                     "To use a custom UTC offset, use the format ±HH:MM (-5 hours -> -05:00)",
                     ephemeral=True,
