@@ -41,7 +41,7 @@ class TimeZoneModal(ui.Modal, title="Time Zone Information"):
 
     note = ui.TextDisplay(
         "[Here](https://bots.avizum.dev/time) is a list of valid time zones and in-depth "
-        "directions on configuring a time zone.\nNote that saving time is not supported with UTC offsets."
+        "directions on configuring a time zone.\nNote that daylight saving time is not supported with UTC offsets."
     )
 
     time_format = ui.Label(
